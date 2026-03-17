@@ -1,0 +1,294 @@
+{
+    "client": "Thunder Client",
+    "collectionName": "Real Estate API",
+    "dateExported": "2026-01-28",
+    "version": "1.1",
+    "folders": [
+        {
+            "name": "🔐 Auth",
+            "requests": []
+        },
+        {
+            "name": "🏠 Properties",
+            "requests": []
+        },
+        {
+            "name": "👑 Admin",
+            "requests": []
+        },
+        {
+            "name": "👤 User Profile",
+            "requests": []
+        }
+    ],
+    "requests": [
+        {
+            "name": "Test Server",
+            "method": "GET",
+            "url": "{{baseUrl}}",
+            "headers": [],
+            "tests": []
+        },
+        {
+            "name": "Register Admin",
+            "folder": "🔐 Auth",
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"name\": \"Test Admin\",\n  \"email\": \"testadmin@realestate.com\",\n  \"password\": \"admin123\",\n  \"role\": \"admin\",\n  \"phone\": \"9999999999\"\n}"
+            },
+            "tests": [
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "adminToken"
+                }
+            ]
+        },
+        {
+            "name": "Register Broker",
+            "folder": "🔐 Auth",
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"name\": \"Test Broker\",\n  \"email\": \"testbroker@realestate.com\",\n  \"password\": \"broker123\",\n  \"role\": \"broker\",\n  \"phone\": \"9999999998\"\n}"
+            },
+            "tests": [
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "brokerToken"
+                }
+            ]
+        },
+        {
+            "name": "Register User",
+            "folder": "🔐 Auth",
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"testuser@realestate.com\",\n  \"password\": \"user123\",\n  \"role\": \"user\",\n  \"phone\": \"9999999997\"\n}"
+            },
+            "tests": [
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "userToken"
+                }
+            ]
+        },
+        {
+            "name": "Login Broker",
+            "folder": "🔐 Auth",
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"email\": \"broker@realestate.com\",\n  \"password\": \"broker123\"\n}"
+            },
+            "tests": [
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "brokerToken"
+                }
+            ]
+        },
+        {
+            "name": "Login Admin",
+            "folder": "🔐 Auth",
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"email\": \"admin@realestate.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "tests": [
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "adminToken"
+                }
+            ]
+        },
+        {
+            "name": "Get All Properties",
+            "folder": "🏠 Properties",
+            "method": "GET",
+            "url": "{{baseUrl}}/api/properties",
+            "headers": []
+        },
+        {
+            "name": "Get Properties with Filters",
+            "folder": "🏠 Properties",
+            "method": "GET",
+            "url": "{{baseUrl}}/api/properties?propertyType=sell&city=Mumbai&minPrice=1000000&maxPrice=15000000",
+            "headers": []
+        },
+        {
+            "name": "Create Property",
+            "folder": "🏠 Properties",
+            "method": "POST",
+            "url": "{{baseUrl}}/api/properties",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer {{brokerToken}}"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"title\": \"Modern 2BHK Apartment in Goregaon\",\n  \"description\": \"Newly constructed 2BHK apartment with all modern amenities\",\n  \"price\": 8500000,\n  \"location\": {\n    \"address\": \"Flat 501, Sunrise Tower, Goregaon East\",\n    \"city\": \"Mumbai\",\n    \"state\": \"Maharashtra\",\n    \"pincode\": \"400063\"\n  },\n  \"propertyType\": \"sell\",\n  \"category\": \"apartment\",\n  \"bedrooms\": 2,\n  \"bathrooms\": 2,\n  \"area\": 1100,\n  \"amenities\": [\"Parking\", \"Gym\", \"Lift\", \"Security\"],\n  \"images\": [\n    \"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267\"\n  ]\n}"
+            }
+        },
+        {
+            "name": "Get My Properties",
+            "folder": "🏠 Properties",
+            "method": "GET",
+            "url": "{{baseUrl}}/api/properties/broker/my-properties",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer {{brokerToken}}"
+                }
+            ]
+        },
+        {
+            "name": "Get All Properties (Admin)",
+            "folder": "👑 Admin",
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/properties",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                }
+            ]
+        },
+        {
+            "name": "Get Pending Properties",
+            "folder": "👑 Admin",
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/properties/pending",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                }
+            ]
+        },
+        {
+            "name": "Approve Property",
+            "folder": "👑 Admin",
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/admin/properties/PROPERTY_ID_HERE/verify",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                }
+            ]
+        },
+        {
+            "name": "Reject Property",
+            "folder": "👑 Admin",
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/admin/properties/PROPERTY_ID_HERE/reject",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"reason\": \"Incomplete information\"\n}"
+            }
+        },
+        {
+            "name": "Get All Users",
+            "folder": "👑 Admin",
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                }
+            ]
+        },
+        {
+            "name": "Get Profile",
+            "folder": "👤 User Profile",
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/profile",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "value": "Bearer {{brokerToken}}"
+                }
+            ]
+        },
+        {
+            "name": "Update Profile",
+            "folder": "👤 User Profile",
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/users/profile",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Authorization",
+                    "value": "Bearer {{brokerToken}}"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"name\": \"Updated Name\",\n  \"phone\": \"9876543210\"\n}"
+            }
+        }
+    ]
+}
